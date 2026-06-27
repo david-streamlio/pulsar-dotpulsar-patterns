@@ -23,9 +23,14 @@ public sealed class P03CompetingConsumers : IPattern
         Console.WriteLine($"  Produced {total} tasks.");
 
         // Two workers on the SAME subscription => they compete for messages.
+        // MessagePrefetchCount(1) caps each consumer's receiver queue to a single message, so the
+        // broker hands out one at a time and the load visibly splits across both workers. (Default
+        // is 1000 — a fast consumer would otherwise prefetch the whole small batch before the
+        // other gets dispatched. Keep the default in production for throughput.)
         IConsumer<byte[]> Make() => client.NewConsumer(Schema.ByteArray)
             .Topic(topic).SubscriptionName("workers")
             .SubscriptionType(SubscriptionType.Shared)              // try SubscriptionType.KeyShared
+            .MessagePrefetchCount(1)
             .InitialPosition(SubscriptionInitialPosition.Earliest).Create();
 
         await using var a = Make();
