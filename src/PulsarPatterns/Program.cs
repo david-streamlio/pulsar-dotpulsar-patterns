@@ -22,6 +22,7 @@ var patterns = new IPattern[]
     new P10Priority(),
     new P11Schema(),
     new P12OpsReplay(),
+    new P14NativeSchema(),
 };
 
 if (args.Length == 0 || args[0] is "list" or "--help" or "-h" or "help")

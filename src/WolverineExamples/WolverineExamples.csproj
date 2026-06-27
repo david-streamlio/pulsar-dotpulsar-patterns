@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- WolverineFx.Pulsar 6.x requires net9.0+. The sibling DotPulsar PulsarPatterns
+         project targets net8.0 (LTS); the two are independent. -->
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- WolverineFx.Pulsar requires .NET 9+; RollForward lets the net9 build run on .NET 10. -->
+    <RollForward>Major</RollForward>
+    <RootNamespace>WolverineExamples</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WolverineFx" Version="6.15.0" />
+    <PackageReference Include="WolverineFx.Pulsar" Version="6.15.0" />
+    <!-- Core WolverineFx 6.x no longer ships the runtime (Roslyn) code generator; this package
+         auto-registers it so handler/middleware code compiles at startup (TypeLoadMode.Dynamic).
+         Alternatives: opts.UseRuntimeCompilation(), or pre-generate static codegen (GH-2876). -->
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.15.0" />
+    <!-- For the saga + transactional outbox (commented out below), add a persistence
+         integration, e.g. WolverineFx.Marten or WolverineFx.EntityFrameworkCore. -->
+  </ItemGroup>
+
+</Project>

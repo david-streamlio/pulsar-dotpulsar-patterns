@@ -16,15 +16,18 @@ public sealed class P02PublishSubscribe : IPattern
 
         await using var producer = client.NewProducer(Schema.ByteArray).Topic(topic).Create();
 
-        // Two distinct services subscribe with DIFFERENT subscription names.
+        // Two distinct services subscribe with DIFFERENT subscription names. The subscription
+        // NAME makes each subscriber independent; Exclusive is the idiomatic TYPE for pub/sub
+        // (one durable cursor per subscriber). A subscriber only switches to Shared/Key_Shared
+        // when IT needs to scale across instances -> that's Pattern 3 (competing consumers).
         await using var shipping = client.NewConsumer(Schema.ByteArray)
             .Topic(topic).SubscriptionName("shipping-svc")
-            .SubscriptionType(SubscriptionType.Shared)
+            .SubscriptionType(SubscriptionType.Exclusive)
             .InitialPosition(SubscriptionInitialPosition.Earliest).Create();
 
         await using var analytics = client.NewConsumer(Schema.ByteArray)
             .Topic(topic).SubscriptionName("analytics-svc")
-            .SubscriptionType(SubscriptionType.Shared)
+            .SubscriptionType(SubscriptionType.Exclusive)
             .InitialPosition(SubscriptionInitialPosition.Earliest).Create();
 
         for (var i = 1; i <= 2; i++)

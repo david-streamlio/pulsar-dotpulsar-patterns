@@ -8,7 +8,8 @@
     <RootNamespace>PulsarPatterns</RootNamespace>
     <AssemblyName>PulsarPatterns</AssemblyName>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <!-- Run on a newer major runtime (e.g. .NET 9) when the .NET 8 runtime isn't installed. -->
+    <!-- Target net8.0 (LTS, lowest common denominator). RollForward=Major runs the same
+         build on the .NET 9 and .NET 10 runtimes too, so it works whatever the customer has. -->
     <RollForward>Major</RollForward>
   </PropertyGroup>
 

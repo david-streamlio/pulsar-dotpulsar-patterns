@@ -1,6 +1,6 @@
 # Pulsar / DotPulsar Pattern Examples
 
-Runnable .NET 8 examples that implement each NServiceBus/RabbitMQ pattern natively on Apache Pulsar
+Runnable .NET 8 examples (run on .NET 8, 9, or 10 via roll-forward) that implement each NServiceBus/RabbitMQ pattern natively on Apache Pulsar
 using the official [DotPulsar](https://github.com/apache/pulsar-dotpulsar) client (v5.3.0). Companion
 to the *NServiceBus → Pulsar (DotPulsar) Pattern Mapping* reference doc.
 
@@ -71,6 +71,7 @@ PULSAR_SERVICE_URL=pulsar+ssl://your-cluster:6651 dotnet run --project src/Pulsa
 | 10 | Message priority | Priority | Separate topics + weighted consumption |
 | 11 | Schema / versioning | Tolerant serializers | Schema Registry + tolerant reader |
 | 12 | Operational replay | ServiceControl replay | `Seek` + DLQ→origin republish |
+| 14 | Native schema (bonus) | Tolerant serializers | Broker-registered `Schema.Json<T>()` / Avro / Protobuf |
 
 Each run uses **fresh topics** (suffixed with a per-process timestamp), so repeated runs never
 replay a previous run's backlog.
@@ -115,6 +116,17 @@ docker exec pulsar-standalone bin/pulsar-admin topics peek-messages \
 docker exec pulsar-standalone bin/pulsar-admin topics stats persistent://public/default/<topic>
 ```
 
+## Documentation
+
+In-depth reference docs live in [`docs/`](docs/):
+
+- **[NServiceBus → Pulsar (DotPulsar) pattern mapping](docs/NServiceBus-to-Pulsar-DotPulsar-Mapping.md)** — the 14-pattern reference these examples implement (includes a DotPulsar client gap analysis in Appendix B).
+- **[NServiceBus → Wolverine migration guide](docs/NServiceBus-to-Wolverine-Migration-Guide.md)** — code-level “this becomes that” mapping for adopting Wolverine’s native Pulsar transport.
+
+Two example sets live under `src/`: **`PulsarPatterns/`** (native DotPulsar) and **`WolverineExamples/`** (the same patterns on [Wolverine](https://wolverinefx.net)'s native Pulsar transport).
+
+See also [`examples/resiliency-extension.md`](examples/resiliency-extension.md) for DLQ/retry via `DotPulsar.Extensions.Resiliency`.
+
 ## Project layout
 
 ```
@@ -123,7 +135,7 @@ pulsar-dotpulsar-patterns/
 ├── Dockerfile                    # builds the examples on the official .NET 8 SDK image
 ├── run.sh
 └── src/PulsarPatterns/
-    ├── PulsarPatterns.csproj      # DotPulsar 5.3.0, net8.0
+    ├── PulsarPatterns.csproj      # DotPulsar 5.3.0, net8.0 (runs on 8/9/10)
     ├── Program.cs                 # CLI dispatcher
     ├── Contracts/Messages.cs      # message/event POCOs
     ├── Infrastructure/Infra.cs    # topic naming, JSON, consume helper, header keys
