@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PulsarPatterns</RootNamespace>
+    <AssemblyName>PulsarPatterns</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official Apache .NET client for Pulsar. https://github.com/apache/pulsar-dotpulsar -->
+    <PackageReference Include="DotPulsar" Version="5.3.0" />
+    <!-- Optional: a community resiliency extension that wraps DLQ/retry-letter + Polly.
+         Pattern 06/07 implement the retry+DLQ logic by hand so the repo stays dependency-light,
+         but in production you may prefer this package. Uncomment to explore it.
+    <PackageReference Include="DotPulsar.Extensions.Resiliency" Version="0.6.0" /> -->
+  </ItemGroup>
+
+</Project>

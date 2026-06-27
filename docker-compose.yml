@@ -1,0 +1,41 @@
+# Local single-node Apache Pulsar (standalone) + a containerized .NET runner.
+# No local .NET install needed — everything runs in Docker.
+#
+#   docker compose up -d                  # start the broker
+#   docker compose run --rm app 02        # build (first time) + run pattern 02
+#   docker compose run --rm app all       # run them all
+#
+# Broker (from host): pulsar://localhost:6650   Admin/REST: http://localhost:8080
+services:
+  pulsar:
+    image: apachepulsar/pulsar:3.3.1
+    container_name: pulsar-standalone
+    command: bin/pulsar standalone
+    ports:
+      - "6650:6650"   # binary protocol
+      - "8080:8080"   # admin REST API / metrics
+    environment:
+      PULSAR_MEM: "-Xms512m -Xmx512m -XX:MaxDirectMemorySize=512m"
+    healthcheck:
+      test: ["CMD", "bin/pulsar-admin", "brokers", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  # The examples, built from the local Dockerfile.
+  # 'profiles' keeps this out of `docker compose up`; use `docker compose run` instead.
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pulsar-dotpulsar-patterns
+    depends_on:
+      pulsar:
+        condition: service_healthy
+    # Share the broker's network namespace so 'localhost:6650' (the address Pulsar
+    # standalone advertises) resolves correctly from inside the container.
+    network_mode: "service:pulsar"
+    environment:
+      PULSAR_SERVICE_URL: "pulsar://localhost:6650"
+    profiles: ["tools"]
