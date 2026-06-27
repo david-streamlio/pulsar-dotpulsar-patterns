@@ -7,6 +7,12 @@ to the *NServiceBus → Pulsar (DotPulsar) Pattern Mapping* reference doc.
 Each pattern is a small, self-contained program that **produces and consumes against a live broker
 and prints what happens**, so you can read the code, run it, and watch the behavior.
 
+<p align="center">
+  <img src="docs/run-output.png" alt="Output of ./run.sh all — all 12 patterns producing and consuming against a live Pulsar broker" width="760">
+</p>
+
+> Output of `./run.sh all` — every pattern running against a live standalone broker.
+
 ---
 
 ## Option A — Docker only (recommended; no .NET install needed)
